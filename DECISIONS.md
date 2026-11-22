@@ -18,3 +18,9 @@
 - 2026-11-22 - .claude/ (skills, agents, templates) is now tracked in git; .claude/settings.local.json stays ignored - a machine change lost it once - n/a
 - 2026-11-22 - .gitignore converted: removed the Windows "repo root is an R install" block; ignore .venv/, weekNN/input PDFs, .cache/, data/, code/bin/, cargo target/ - Linux layout - n/a
 - 2026-11-22 - usage.sh counts transcripts of the workspace slug only; start Claude Code from the workspace root so the week is counted - slug rule - if sessions start elsewhere
+
+## week08
+- 2026-11-22 - week08 Structure A (no subagents) - n = 20 example data, one analysis family, reference code available; no B/C/D evidence - n/a
+- 2026-11-22 - week08 reference = R rmstcompsens::diftimermst / survRM2 output (notice), tolerance abs 1e-6; paper Table 1 marked not reproducible (reconstructed data not released) - notice names the R reference - n/a
+- 2026-11-22 - week08 cross-validation = pure-Python standard-library implementation (different integration scheme, NormalDist) - independent of both C and R code - n/a
+- 2026-11-22 - week08 usage end run with USAGE_TRANSCRIPT_DIR=~/.claude/projects/-home-tjdgns1502 because this session was started in ~ - otherwise the workspace slug has no transcripts - start sessions in ~/biomed-repro from week09
