@@ -1,21 +1,3 @@
-# This folder doubles as the local R runtime install - not part of the project
-/bin/
-/library/
-/Tcl/
-/share/
-/src/
-/include/
-/etc/
-/modules/
-/doc/
-/tests/
-/CHANGES
-/COPYING
-/MD5
-/README
-/README.R-4.6.1
-/unins000.*
-
 # Raw downloaded datasets and derived binaries (regenerate via each week's download script)
 # applies to every week's data/ folder, e.g. 2nd_weeks/data/
 **/data/*.XPT
@@ -28,5 +10,19 @@
 !**/data/distribution_diagnostics.csv
 **/data/raw/
 
-# Claude Code local tooling config (not project content)
-/.claude/
+# Linux workspace (weekNN layout)
+.venv/
+week*/input/*.pdf
+week*/input/*.PDF
+week*/.cache/
+week*/data/
+week*/code/bin/
+week*/code/**/target/
+*.o
+*.out
+__pycache__/
+.Rhistory
+.RData
+
+# Claude Code: skills/agents/templates are tracked; local settings are not
+.claude/settings.local.json
