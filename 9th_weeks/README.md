@@ -8,12 +8,13 @@
 - **큰 Qwen이 검증을 더 잘했나?** 9주차 보충 지시 조건에서 **4B 4점 → 30B 5점 → 80B 9점**으로 개선됐다. 80B도 신뢰구간의 끝을 고르는 식과 Rust·Python 수치 대조의 일부를 빠뜨렸다. 답변은 17개 기준표로 채점했고, 통계 수치의 일치는 Rust와 Python을 실행해 확인했다.
 - **캐시가 많이 적중하면 답도 그만큼 빨라지나?** 같은 9주차 자료를 반복했을 때 입력 토큰 **96.5%**가 적중해 첫 텍스트는 **92.3 → 58.3 ms**로 빨라졌다. 전체 응답은 **2.584 → 2.553초**로 약 **1.2%** 줄었다. 캐시는 앞에서 읽었던 입력의 계산을 재사용하며, 이 실험에서 답변 128토큰을 쓰는 시간은 계속 필요했다.
 
-## 내가 한 작업
+## 논문부터 prefix 검증까지
 
 1. Ho 등의 논문에서 원자료와 효과크기, 불확실성을 한 그림에 보여 주는 이유를 파악했다. 과제에서는 DABEST의 Control 1과 Test 1 모의자료를 각각 20개씩 만들고 평균 차이를 구했다. [Ho et al.](https://doi.org/10.1038/s41592-019-0470-3) · [저자 사전출판본](https://doi.org/10.1101/377978) · [DABEST 공식 예제](https://acclab.github.io/DABEST-python/tutorials/01-basics.html)
 2. 군마다 원래 표본 수만큼 독립적으로 복원추출하고, 한 번에 한 군의 관측값 하나를 빼는 잭나이프로 BCa 가속도를 계산했다. Rust 병렬 작업자는 입력을 읽기 전용으로 공유하고 서로 다른 출력 칸에 기록해 행 순서를 보존한다. [Rust 구현](analysis/bca.rs) · [Python 기준 구현](analysis/reference.py) · [DABEST BCa 소스](https://github.com/ACCLAB/DABEST-python/blob/master/dabest/_stats_tools/confint_2group_diff.py)
 3. 반복 횟수 네 가지에서 총 306,000개 재표집 값을 Python과 대조했다. 5,000회에서 평균 차이 **0.4802904854**, BCa 95% 구간 **[0.2051607727, 0.7736472296]**, 0기반 끝점 순위 **145, 4893**을 얻었다. 동점·불균형 자료, 상수 자료와 잘못된 인덱스도 검사했다. [수치 검증](results/validation.json) · [독립 검토](results/independent-validation.md) · [경계 사례](results/edge-checks.txt)
-4. 학교 A100에서 8주차 공통 지시만 쓴 경우와 9주차 규칙을 추가한 경우를 비교했다. 동일한 여섯 입력에서 Qwen 4B·30B·80B와 GPT‑6.2 Sol Ultra의 응답을 17개 항목으로 검토했다. 80B AWQ의 로드 메모리는 **44.94 GiB**, GPU 전체 사용량의 관측 최대치는 **63.94 GiB**였다. [모델 비교와 실제 답변](model-review/README.md)
+4. **9주차 prefix를 만들었다.** 8주차의 공통 검토 지시를 맨 앞에 두고, 9주차 보충 지시로 독립군 복원추출, BCa 동률·퇴화 처리, Rust 순차·병렬과 Python의 공통 인덱스 검증을 추가했다. 그 뒤에 Ho 논문 5쪽 발췌, DABEST·과제 근거, 질문을 붙였다. [공통 prefix 원문](model-review/common-prefix.md) · [9주차 보충 지시 원문](model-review/week09-system-addendum.md)
+5. **A100에서 속도와 답변 품질을 따로 검증했다.** 속도는 같은 9주차 입력으로 캐시 끔·신규·8주차 뒤·9주차 반복을 비교했다. 품질은 같은 9주차 질문 세 개에 보충 지시를 넣고 뺀 여섯 입력을 Qwen 4B·30B·80B와 Sol Ultra에 보내 17개 기준으로 채점했다. [prefix 전체 실행 과정과 결과](model-review/README.md) · [실제 답변 대조](model-review/review.md)
 
 ## 그림과 성능 자료
 
