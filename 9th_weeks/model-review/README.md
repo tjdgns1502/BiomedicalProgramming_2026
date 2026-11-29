@@ -4,6 +4,30 @@
 
 HTML은 내려받아 브라우저에서 열면 답변을 나란히 볼 수 있다.
 
+## 실제 요청에 넣은 프롬프트 6개
+
+| 문항 | 공통 prefix | 공통 + 9주차 보충 |
+|---|---|---|
+| 실행 계획 | [Q1 공통](prompts/q1-common.txt) | [Q1 보충](prompts/q1-adapted.txt) |
+| 재표집·BCa 구현 감사 | [Q2 공통](prompts/q2-common.txt) | [Q2 보충](prompts/q2-adapted.txt) |
+| 성능 주장 감사 | [Q3 공통](prompts/q3-common.txt) | [Q3 보충](prompts/q3-adapted.txt) |
+
+여섯 파일은 실제 사용자 요청 텍스트와 SHA-256이 같다. 속도 실험의 [측정 요청](prompts/timing.txt), [8주차 사전 요청](prompts/prime8.txt), [9주차 사전 요청](prompts/prime9.txt)도 당시 입력 그대로 포함했다. 이 세 파일은 품질 점수에 사용하지 않는다.
+
+## A100에서 다시 실행
+
+Linux에서 CUDA가 동작하는 vLLM (원래 실험은 0.32.0), `uv`, `curl`, `setsid`가 필요하다. 사용 가능한 GPU 번호를 골라 실행한다. 스크립트는 다른 서비스와 분리된 비공개 Unix 소켓을 만들고, 캐시 끔과 켬 서버를 순서대로 시작·종료한다. 모델이 캐시에 없으면 vLLM이 가중치를 내려받는다.
+
+```bash
+cd 9th_weeks/model-review
+CUDA_VISIBLE_DEVICES=0 bash run-a100.sh all
+```
+
+- `all`은 Qwen 4B에서 캐시 속도와 품질 프롬프트를 모두 실행한다. 기본은 조건당 6회이며 `REPEATS`로 조정할 수 있다.
+- `quality`는 같은 여섯 품질 프롬프트만 실행한다. 예시로 Qwen 30B를 재검증할 때는 `CUDA_VISIBLE_DEVICES=0 GPU_MEMORY_UTILIZATION=0.88 VLLM_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507 bash run-a100.sh quality`를 사용한다. 80B AWQ는 `VLLM_MODEL=cyankiwi/Qwen3-Next-80B-A3B-Instruct-AWQ-4bit`와 실험에 사용한 `GPU_MEMORY_UTILIZATION=0.78`을 지정한다. GPU 번호와 VRAM 설정은 사용 가능한 자원에 맞춘다. 별도 가상환경의 실행 파일은 `VLLM_BIN`으로 지정할 수 있다.
+- `runs/`에 `events-*.jsonl`(프롬프트 해시, 토큰, 시각, 종료 사유, 품질 답변 원문), `summary.json`(적중률과 시간 중앙값·범위), 서버 로그가 생성된다. 새 테스트에서 `finish_reason=length`가 나오면 답변이 출력 한도에 걸렸음을 함께 표시한다.
+- 답변 품질은 [17개 채점 기준](audit-rubric.md) 순서대로 [채점표](scorecard.csv)에 0 또는 1과 답변 근거를 적어 비교한다. 누락과 명시적 오류는 둘 다 0점이지만 근거란에 구별해서 기록한다. A100 스크립트는 Qwen 응답을 생성한다. 기존 Sol Ultra 답변은 별도 Codex CLI 실행 결과다.
+
 ## 9주차 입력을 만든 순서
 
 1. **공통 prefix를 앞에 붙였다.** 8주차에서 썼던 문헌 근거 확인, 기준 구현과 대조, 미확인 항목 표시 규칙을 재사용했다. [공통 prefix 원문](common-prefix.md)
