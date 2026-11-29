@@ -1,0 +1,15 @@
+/analysis/pyenv/
+/analysis/matplotlib-cache/
+/analysis/bca
+/analysis/bca.exe
+/analysis/.process-usage
+/analysis/*.csv
+/analysis/b[0-9]*.txt
+/analysis/groups.txt
+/analysis/*.bin
+/analysis/environment.txt
+/analysis/edge-checks.txt
+/analysis/validation.json
+/analysis/performance-summary.json
+/analysis/*.png
+**/__pycache__/

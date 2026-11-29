@@ -1,0 +1,3 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+CPU(s):                                  96
+Model name:                              Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz

@@ -1,0 +1,1 @@
+PASS: unequal sizes + exact ties (108 exhaustive draws), constant-groups degeneration, out-of-range index
