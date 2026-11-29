@@ -1,5 +1,6 @@
 """Replay the Week 9 requests and summarize vLLM's reported usage."""
 import argparse
+import csv
 import hashlib
 import http.client
 import json
@@ -90,6 +91,8 @@ def request(socket_path, prompt, namespace, limit, fixed):
 
 def run(mode, socket_path, output, repeats):
     prompts, hashes = read_prompts()
+    include_quality = mode in {"on", "quality"}
+    mode = "on" if mode == "on-cache" else mode
     with (output / f"events-{mode}.jsonl").open("x", encoding="utf-8") as log:
         def record(kind, case, label, pair, salt, limit, fixed):
             first, total, usage, finish, answer = request(socket_path, prompts[label], salt, limit, fixed)
@@ -119,7 +122,7 @@ def run(mode, socket_path, output, repeats):
                         prime = "prime8" if case == "cross_week" else "prime9"
                         record("prime", case, prime, i + 1, namespace, 16, True)
                     record("timing", case, "timing", i + 1, namespace, 128, True)
-        if mode in {"on", "quality"}:
+        if include_quality:
             for label in QUALITY:
                 record("quality", label, label, int(label[1]), secrets.token_hex(32), 700, False)
 
@@ -143,14 +146,24 @@ def summary(output):
         )
     quality = [{k: r[k] for k in ("label", "prompt_sha256", "usage", "finish_reason")}
                for r in rows if r["kind"] == "quality"]
-    result = json.dumps(dict(timing=timing, quality=quality), ensure_ascii=False, indent=2)
+    gpu = {}
+    for phase in ("off", "on", "quality"):
+        samples = output / f"gpu-{phase}-samples.csv"
+        if samples.is_file():
+            with samples.open(encoding="utf-8", newline="") as file:
+                values = [int(row[1]) for row in csv.reader(file)]
+            before = int((output / f"gpu-{phase}-before.txt").read_text())
+            after = int((output / f"gpu-{phase}-after.txt").read_text())
+            gpu[phase] = dict(before_mib=before, peak_mib=max(values), after_mib=after,
+                              peak_above_baseline_mib=max(values) - before, samples=len(values))
+    result = json.dumps(dict(timing=timing, quality=quality, gpu_memory=gpu), ensure_ascii=False, indent=2)
     (output / "summary.json").write_text(result + "\n", encoding="utf-8")
     print(result)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("off", "on", "quality", "summarize", "verify"))
+    parser.add_argument("mode", choices=("off", "on", "on-cache", "quality", "summarize", "verify"))
     parser.add_argument("--socket")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--repeats", type=int, default=6)

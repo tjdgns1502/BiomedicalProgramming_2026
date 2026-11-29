@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 mode=${1:-all}
-case "$mode" in all|quality) ;; *) echo "Usage: bash run-a100.sh [all|quality] [new-output-directory]" >&2; exit 2 ;; esac
+case "$mode" in all|cache|quality) ;; *) echo "Usage: bash run-a100.sh [all|cache|quality] [new-output-directory]" >&2; exit 2 ;; esac
 output=${2:-"$root/runs/$(date -u +%Y%m%dT%H%M%SZ)-$mode"}
 model=${VLLM_MODEL:-Qwen/Qwen3-4B-Instruct-2507}
 vllm=${VLLM_BIN:-vllm}
@@ -17,6 +17,10 @@ command -v "$vllm" >/dev/null
 command -v uv >/dev/null
 command -v curl >/dev/null
 command -v setsid >/dev/null
+if [[ -n "${MEASURE_GPU:-}" ]]; then
+  command -v nvidia-smi >/dev/null
+  nvidia-smi -i "$MEASURE_GPU" --query-gpu=memory.used --format=csv,noheader,nounits >/dev/null
+fi
 uv run --no-project "$root/replay.py" verify
 mkdir -p -- "$(dirname -- "$output")"
 mkdir -- "$output"
@@ -24,6 +28,14 @@ output=$(cd -- "$output" && pwd)
 work=$(mktemp -d /tmp/week09-a100.XXXXXXXX)
 socket="$work/api.sock"
 pid=
+monitor_pid=
+stop_monitor() {
+  if [[ -n "$monitor_pid" ]]; then
+    kill -TERM "$monitor_pid" 2>/dev/null || true
+    wait "$monitor_pid" 2>/dev/null || true
+    monitor_pid=
+  fi
+}
 stop_service() {
   if [[ -n "$pid" ]]; then
     kill -TERM -- "-$pid" 2>/dev/null || true
@@ -32,7 +44,7 @@ stop_service() {
   fi
   rm -f -- "$socket"
 }
-cleanup() { stop_service; rmdir -- "$work"; }
+cleanup() { stop_monitor; stop_service; rmdir -- "$work"; }
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
@@ -41,8 +53,15 @@ printf 'model=%s\nvllm=%s\ngpus=%s\ngpu_memory_utilization=%s\nrepeats=%s\n' "$m
   "${CUDA_VISIBLE_DEVICES:-default}" "${GPU_MEMORY_UTILIZATION:-0.18}" "$repeats" > "$output/environment.txt"
 
 run_phase() {
-  local phase=$1 cache_flag=--enable-prefix-caching deadline
+  local phase=$1 cache_flag=--enable-prefix-caching deadline replay_mode=$1
   if [[ "$phase" == off ]]; then cache_flag=--no-enable-prefix-caching; fi
+  if [[ "$phase" == on && "$mode" == cache ]]; then replay_mode=on-cache; fi
+  if [[ -n "${MEASURE_GPU:-}" ]]; then
+    nvidia-smi -i "$MEASURE_GPU" --query-gpu=memory.used --format=csv,noheader,nounits > "$output/gpu-$phase-before.txt"
+    nvidia-smi -i "$MEASURE_GPU" --query-gpu=timestamp,memory.used --format=csv,noheader,nounits \
+      --loop-ms=500 > "$output/gpu-$phase-samples.csv" &
+    monitor_pid=$!
+  fi
   setsid "$vllm" serve "$model" --served-model-name paper-review --uds "$socket" \
     --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION:-0.18}" --max-model-len 4096 \
     --max-num-seqs 1 --max-num-batched-tokens 2048 --enable-chunked-prefill \
@@ -57,10 +76,14 @@ run_phase() {
     fi
     sleep 2
   done
-  uv run --no-project "$root/replay.py" "$phase" --socket "$socket" --output "$output" --repeats "$repeats"
+  uv run --no-project "$root/replay.py" "$replay_mode" --socket "$socket" --output "$output" --repeats "$repeats"
+  stop_monitor
   stop_service
+  if [[ -n "${MEASURE_GPU:-}" ]]; then
+    nvidia-smi -i "$MEASURE_GPU" --query-gpu=memory.used --format=csv,noheader,nounits > "$output/gpu-$phase-after.txt"
+  fi
 }
-if [[ "$mode" == all ]]; then
+if [[ "$mode" == all || "$mode" == cache ]]; then
   run_phase off
   run_phase on
 else

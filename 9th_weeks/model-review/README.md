@@ -2,6 +2,8 @@
 
 [17개 기준별 실제 답변 대조](review.md) · [네 모델 응답 원문 HTML](answers.html) · [프롬프트 SHA-256](prompt-hashes.json)
 
+같은 A100에서 4B와 80B를 모두 128 출력 토큰으로 맞춘 결과는 [4B·80B 캐시 및 GPU 메모리 비교](cache-comparison/README.md)에 있다.
+
 HTML은 내려받아 브라우저에서 열면 답변을 나란히 볼 수 있다.
 
 ## 실제 요청에 넣은 프롬프트 6개
@@ -24,6 +26,7 @@ CUDA_VISIBLE_DEVICES=0 bash run-a100.sh all
 ```
 
 - `all`은 Qwen 4B에서 캐시 속도와 품질 프롬프트를 모두 실행한다. 기본은 조건당 6회이며 `REPEATS`로 조정할 수 있다.
+- `cache`는 고정 길이 캐시 측정만 실행한다. `MEASURE_GPU`에 `nvidia-smi`의 물리 GPU 번호 또는 UUID를 지정하면 0.5초 간격 GPU 전체 메모리와 서버 시작 전·종료 후의 사용량도 기록한다.
 - `quality`는 같은 여섯 품질 프롬프트만 실행한다. 예시로 Qwen 30B를 재검증할 때는 `CUDA_VISIBLE_DEVICES=0 GPU_MEMORY_UTILIZATION=0.88 VLLM_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507 bash run-a100.sh quality`를 사용한다. 80B AWQ는 `VLLM_MODEL=cyankiwi/Qwen3-Next-80B-A3B-Instruct-AWQ-4bit`와 실험에 사용한 `GPU_MEMORY_UTILIZATION=0.78`을 지정한다. GPU 번호와 VRAM 설정은 사용 가능한 자원에 맞춘다. 별도 가상환경의 실행 파일은 `VLLM_BIN`으로 지정할 수 있다.
 - `runs/`에 `events-*.jsonl`(프롬프트 해시, 토큰, 시각, 종료 사유, 품질 답변 원문), `summary.json`(적중률과 시간 중앙값·범위), 서버 로그가 생성된다. 새 테스트에서 `finish_reason=length`가 나오면 답변이 출력 한도에 걸렸음을 함께 표시한다.
 - 답변 품질은 [17개 채점 기준](audit-rubric.md) 순서대로 [채점표](scorecard.csv)에 0 또는 1과 답변 근거를 적어 비교한다. 누락과 명시적 오류는 둘 다 0점이지만 근거란에 구별해서 기록한다. A100 스크립트는 Qwen 응답을 생성한다. 기존 Sol Ultra 답변은 별도 Codex CLI 실행 결과다.

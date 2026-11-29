@@ -1,0 +1,256 @@
+{
+  "hardware": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "memory.total [MiB]": "81920 MiB",
+    "driver_version": "580.178.04"
+  },
+  "vllm_version": "0.32.0",
+  "models": {
+    "qwen4b": {
+      "checkpoint": "Qwen/Qwen3-4B-Instruct-2507",
+      "precision": "BF16",
+      "server_memory_fraction": 0.18,
+      "timing": {
+        "off/cold": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit_percent": 0.0,
+          "output_tokens": 128,
+          "median_first_ms": 92.811,
+          "median_total_s": 2.677297,
+          "min_total_s": 2.642618,
+          "max_total_s": 3.026179
+        },
+        "on/cold": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit_percent": 0.0,
+          "output_tokens": 128,
+          "median_first_ms": 93.918,
+          "median_total_s": 2.719927,
+          "min_total_s": 2.68266,
+          "max_total_s": 2.893572
+        },
+        "on/cross_week": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            336,
+            336,
+            336,
+            336,
+            336,
+            336
+          ],
+          "hit_percent": 20.68,
+          "output_tokens": 128,
+          "median_first_ms": 85.788,
+          "median_total_s": 2.702039,
+          "min_total_s": 2.684092,
+          "max_total_s": 2.721201
+        },
+        "on/same_week": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            1568,
+            1568,
+            1568,
+            1568,
+            1568,
+            1568
+          ],
+          "hit_percent": 96.49,
+          "output_tokens": 128,
+          "median_first_ms": 61.97,
+          "median_total_s": 2.77474,
+          "min_total_s": 2.669469,
+          "max_total_s": 2.937145
+        }
+      },
+      "gpu_memory": {
+        "off": {
+          "before_mib": 1909,
+          "peak_mib": 17034,
+          "after_mib": 1909,
+          "peak_above_baseline_mib": 15125,
+          "samples": 115
+        },
+        "on": {
+          "before_mib": 1909,
+          "peak_mib": 17034,
+          "after_mib": 1909,
+          "peak_above_baseline_mib": 15125,
+          "samples": 195
+        }
+      }
+    },
+    "qwen80b": {
+      "checkpoint": "cyankiwi/Qwen3-Next-80B-A3B-Instruct-AWQ-4bit",
+      "precision": "AWQ 4-bit",
+      "server_memory_fraction": 0.78,
+      "timing": {
+        "off/cold": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit_percent": 0.0,
+          "output_tokens": 128,
+          "median_first_ms": 213.729,
+          "median_total_s": 10.312358,
+          "min_total_s": 10.231905,
+          "max_total_s": 10.550365
+        },
+        "on/cold": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit_percent": 0.0,
+          "output_tokens": 128,
+          "median_first_ms": 330.627,
+          "median_total_s": 11.01401,
+          "min_total_s": 10.71471,
+          "max_total_s": 11.096379
+        },
+        "on/cross_week": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit_percent": 0.0,
+          "output_tokens": 128,
+          "median_first_ms": 323.955,
+          "median_total_s": 11.226941,
+          "min_total_s": 10.723506,
+          "max_total_s": 11.88517
+        },
+        "on/same_week": {
+          "n": 6,
+          "prompt_tokens": [
+            1625,
+            1625,
+            1625,
+            1625,
+            1625,
+            1625
+          ],
+          "cached_tokens": [
+            1088,
+            1088,
+            1088,
+            1088,
+            1088,
+            1088
+          ],
+          "hit_percent": 66.95,
+          "output_tokens": 128,
+          "median_first_ms": 212.415,
+          "median_total_s": 10.721402,
+          "min_total_s": 10.648212,
+          "max_total_s": 11.070332
+        }
+      },
+      "gpu_memory": {
+        "off": {
+          "before_mib": 1909,
+          "peak_mib": 65792,
+          "after_mib": 1909,
+          "peak_above_baseline_mib": 63883,
+          "samples": 319
+        },
+        "on": {
+          "before_mib": 1909,
+          "peak_mib": 65650,
+          "after_mib": 1909,
+          "peak_above_baseline_mib": 63741,
+          "samples": 597
+        }
+      }
+    }
+  }
+}

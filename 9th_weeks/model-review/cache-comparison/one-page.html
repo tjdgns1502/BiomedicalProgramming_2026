@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A100에서 Qwen 4B·80B prefix 캐시 한 장 비교</title>
+<style>
+:root{--ink:#182d39;--muted:#415764;--line:#d4e0e4;--deep:#153d45;--teal:#12695e;--mint:#def0e8;--paper:#f6f7f4}
+*{box-sizing:border-box}body{margin:0;background:#e4eaeb;color:var(--ink);font:14px/1.42 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}main{max-width:1110px;margin:auto;background:var(--paper);padding:26px 36px 20px}header{background:var(--deep);color:#fff;border-radius:14px;padding:16px 22px}h1{font-size:29px;line-height:1.2;letter-spacing:-.04em;margin:0 0 6px}header p{color:#e3f1f2}h2{font-size:18px;line-height:1.2;margin:0 0 7px;letter-spacing:-.025em}p{margin:0}.stats,.bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.stat,.card{border:1px solid var(--line);border-radius:12px;background:white;padding:11px 15px}.stat strong{color:var(--teal);font-size:20px}.stat b{display:block;margin-bottom:2px}.flow{background:var(--mint);padding:10px 14px;border-radius:10px;margin:10px 0}.flow p+p{margin-top:4px}table{border-collapse:collapse;font:inherit;font-size:13px;width:100%;font-variant-numeric:tabular-nums}th,td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th:first-child,td:first-child{padding-left:0}thead{color:var(--muted)}tr:last-child td{border-bottom:0}.strong td{color:var(--teal);font-weight:700}.note{color:var(--muted);font-size:12px;margin:5px 0 0}.compact{font-size:13px}.compact p+p{margin-top:5px}footer{border-top:1px solid var(--line);margin-top:9px;padding-top:6px;color:var(--muted);font-size:11px}a{color:var(--teal)}@media(max-width:680px){main{padding:12px}.bottom{grid-template-columns:1fr}h1{font-size:23px}.scroll{overflow-x:auto}}@page{size:A4 landscape;margin:6mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12px}main{padding:0;max-width:none}table,.compact{font-size:11px}th,td{padding:3px 4px}header{padding:11px 17px}.card,.stat{padding:8px 11px}.flow{margin:7px 0;padding:7px 11px}.bottom,.stats{margin-top:7px}header,section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><h1>같은 A100에서 Qwen 4B와 80B의 캐시 효과</h1><p>입력 1,625토큰 · 출력 128토큰 고정 · 조건당 6회 · A100 80GB PCIe 한 장</p></header>
+<div class="stats"><div class="stat"><b>4B · 같은 9주차 자료 재사용</b><strong>첫 텍스트 34.0% 감소</strong><span>　전체 2.0% 증가</span></div><div class="stat"><b>80B · 같은 9주차 자료 재사용</b><strong>첫 텍스트 35.8% 감소</strong><span>　전체 2.7% 감소</span></div></div>
+<div class="flow"><p><b>입력 구성</b>　공통 검토 지시 → 9주차 논문·과제 근거 → 질문. 9주차 보충 지시는 품질 실험에서만 추가했다.</p><p><b>캐시 구현</b>　사전 요청과 측정 요청의 캐시 영역을 같게 두고, 조건·반복마다 새 영역을 사용했다.</p></div>
+<section class="card"><h2>캐시 켬·끔 실측</h2><div class="scroll"><table><thead><tr><th>모델</th><th>캐시 조건</th><th>적중 토큰</th><th>첫 텍스트</th><th>전체 응답</th><th>GPU 피크</th></tr></thead><tbody>
+<tr><td>4B BF16</td><td>끔</td><td>0 (0.0%)</td><td>92.8 ms</td><td>2.677초</td><td>16.63 GiB</td></tr>
+<tr><td>4B BF16</td><td>켬 · 신규</td><td>0 (0.0%)</td><td>93.9 ms</td><td>2.720초</td><td>16.63 GiB</td></tr>
+<tr><td>4B BF16</td><td>켬 · 8주차 → 9주차</td><td>336 (20.7%)</td><td>85.8 ms</td><td>2.702초</td><td>16.63 GiB</td></tr>
+<tr class="strong"><td>4B BF16</td><td>켬 · 9주차 반복</td><td>1,568 (96.5%)</td><td>62.0 ms</td><td>2.775초</td><td>16.63 GiB</td></tr>
+<tr><td>80B AWQ 4비트</td><td>끔</td><td>0 (0.0%)</td><td>213.7 ms</td><td>10.312초</td><td>64.25 GiB</td></tr>
+<tr><td>80B AWQ 4비트</td><td>켬 · 신규</td><td>0 (0.0%)</td><td>330.6 ms</td><td>11.014초</td><td>64.11 GiB</td></tr>
+<tr><td>80B AWQ 4비트</td><td>켬 · 8주차 → 9주차</td><td>0 (0.0%)</td><td>324.0 ms</td><td>11.227초</td><td>64.11 GiB</td></tr>
+<tr class="strong"><td>80B AWQ 4비트</td><td>켬 · 9주차 반복</td><td>1,088 (67.0%)</td><td>212.4 ms</td><td>10.721초</td><td>64.11 GiB</td></tr>
+</tbody></table></div><p class="note">시간은 중앙값. 개선율은 같은 서버의 캐시 켬·신규 대비. GPU 피크는 0.5초 간격 장치 전체 관측값이며 켬의 세 조건은 같은 서버 피크를 공유한다.</p></section>
+<div class="bottom"><section class="card compact"><h2>장점과 한계</h2><p>같은 근거로 이어 묻는 경우, 앞부분 계산을 재사용해 답변 시작까지의 대기를 줄일 수 있다.</p><p>답변을 쓰는 연산은 계속 필요하다. 적중 토큰 수는 같은 입력을 보내도 모델의 캐시 저장 단위에 따라 달라질 수 있다.</p></section>
+<section class="card compact"><h2>답변 품질은 별도로 검증</h2><p>9주차 지시 추가 전후, 17점 기준. Qwen 4B <b>4→4</b>, 30B <b>7→5</b>, 80B <b>7→9</b>, Sol Ultra <b>17→16</b>.</p><p>80B에서도 BCa 끝점 공식과 Rust·Python 수치 대조 절차 일부가 빠졌다. 세 질문에서 확인한 결과다.</p></section></div>
+<footer>80B의 하이브리드 캐시 블록은 544토큰이었다. 8주차→9주차는 0, 같은 9주차는 2블록(1,088토큰)이 적중했다.　<a href="README.md">측정 조건과 원시 결과</a></footer>
+</main></body></html>
