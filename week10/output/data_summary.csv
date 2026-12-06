@@ -1,0 +1,18 @@
+item,value
+n_cells,3005.0
+n_genes_raw,19972.0
+n_genes,558.0
+n_train,2253.0
+n_test,752.0
+nnz_train,889713.0
+mask_frac,0.07077063318204163
+train_density,0.7077087181249374
+log_lib_mean_train,8.44370212201518
+log_lib_var_train,0.43743433016981054
+n_astrocytes_ependymal,224.0
+n_endothelial-mural,235.0
+n_interneurons,290.0
+n_microglia,98.0
+n_oligodendrocytes,820.0
+n_pyramidal CA1,939.0
+n_pyramidal SS,399.0

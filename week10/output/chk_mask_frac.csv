@@ -1,0 +1,12 @@
+item,value
+nnz_train_ours,889713.0
+repo_nnz_low,890970.0
+gap_to_repo,1257.0
+sd_rank558,5.438954145569988
+sd_rank559,5.43524307373441
+sd_rel_gap_558_559,0.0006823134992965813
+max_abs_nnz_change_swap_boundary_5x5,1184.0
+nnz_split_sd_500seeds,2086.8956524943933
+nnz_split_min,887154.0
+nnz_split_max,897729.0
+n_seeds_matching_repo_floor,0.0
