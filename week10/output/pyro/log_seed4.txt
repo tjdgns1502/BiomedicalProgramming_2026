@@ -1,0 +1,11 @@
+final_train_loss: 1375.8
+test_elbo_amort: 1409.79
+test_nll: 1481.72
+test_marg_ll_is: -1389.53
+sil_k7: 0.208452
+nmi_k7: 0.733126
+ari_k7: 0.748182
+imp_l1: 2.47552
+mask_frac: 0.0707706
+dec_unchanged: 1
+total_time_s: 763.399

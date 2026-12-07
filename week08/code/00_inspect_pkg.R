@@ -1,0 +1,10 @@
+.libPaths(c(Sys.getenv("R_LIBS_USER"), .libPaths()))
+library(rmstcompsens)
+cat("exports:", paste(getNamespaceExports("rmstcompsens"), collapse=" "), "\n")
+cat("data:", paste(data(package="rmstcompsens")$results[, "Item"], collapse=" "), "\n")
+cat("formals diftimermst:", paste(names(formals(rmstcompsens::diftimermst)), collapse=" "), "\n")
+db <- tools::Rd_db("rmstcompsens")
+for (n in names(db)) { tx <- capture.output(tools::Rd2txt(db[[n]], options=list(underline_titles=FALSE)))
+  writeLines(tx, file.path("output", paste0("pkgdoc_", sub("\\.Rd$","",n), ".txt"))) }
+cat("docs:", paste(names(db), collapse=" "), "\n")
+f <- capture.output(print(rmstcompsens::diftimermst)); writeLines(f, "output/pkgsrc_diftimermst.txt"); cat("src lines", length(f), "\n")

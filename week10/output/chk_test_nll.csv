@@ -1,0 +1,11 @@
+item,value
+fa_heldout_score_ours,-1304.09774005285
+fa_heldout_score_repo_prepro,-1304.09774005
+fa_rel_diff_pct,-2.1853435984761413e-10
+fa_nll_repo_results_nb,1282.89
+scvi_nll_repo_results_nb,1196.3695
+pyro_test_nll_mean,1418.279541015625
+pyro_test_nll_min_seed,1395.478759765625
+pyro_marg_nll_is_mean,1399.8652099609376
+pyro_minus_fa_ours,114.18180096277501
+repo_results_scvi_minus_fa,-86.52050000000008

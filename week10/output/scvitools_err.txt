@@ -1,0 +1,63 @@
+﻿python : Seed set to 0
+At line:1 char:302
++ ... tch {} } }; python code/xv_scvitools.py 0 1 2 2> output/scvitools_err ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Seed set to 0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=250` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=200` reached.
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=250` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=200` reached.
+Seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=250` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogg
+er/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+C:\Users\tjdgn\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Pyth
+on312\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'train_dataloader' does not have ma
+ny workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` i
+n the `DataLoader` to improve performance.
+`Trainer.fit` stopped: `max_epochs=200` reached.
